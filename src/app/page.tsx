@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { HeroSection } from "@/components/home/HeroSection";
+import { ThankYouBanner } from "@/components/home/ThankYouBanner";
 import { FAQSection } from "@/components/sections/FAQSection";
 import { JourneySection } from "@/components/sections/JourneySection";
 import { RegistrySection } from "@/components/sections/RegistrySection";
@@ -61,6 +62,7 @@ export default function Home() {
   return (
     <main style={{ backgroundColor: "var(--color-bg)" }}>
       <HeroSection />
+      <ThankYouBanner />
       <Divider />
       <JourneySection />
       <Divider />
