@@ -5,6 +5,86 @@ import Image from "next/image";
 import { db } from "@/lib/instant/db";
 import { cld } from "@/lib/cloudflare";
 import { useLotusBackground } from "@/lib/useLotusBackground";
+import { SHARED_ALBUM_URL } from "@/lib/album";
+
+/**
+ * Sits above the grid: the grid is what we shot, this is where guests add
+ * what they shot. Kept dark so it doesn't compete with the photographs.
+ */
+function AlbumCallout({ thumbs }: { thumbs: string[] }) {
+  return (
+    <div className="mb-10 overflow-hidden rounded-xl">
+      {thumbs.length > 0 && (
+        <div className="grid grid-cols-4">
+          {thumbs.slice(0, 4).map((thumb, i) => (
+            <div
+              key={thumb}
+              style={{
+                backgroundImage: `url('${thumb}')`,
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+                aspectRatio: "4 / 3",
+                opacity: i === 0 ? 1 : 0.55,
+              }}
+            />
+          ))}
+        </div>
+      )}
+      <div
+        className="flex flex-col gap-5 px-6 py-7 sm:flex-row sm:items-center sm:justify-between sm:px-9"
+        style={{
+          backgroundColor: "var(--color-surface)",
+          border: "1px solid var(--color-border-gold)",
+          borderTop: "none",
+        }}
+      >
+        <div>
+          <h2
+            style={{
+              fontFamily: "var(--font-display)",
+              color: "var(--color-text)",
+              fontSize: "1.75rem",
+              fontWeight: 400,
+              margin: 0,
+              lineHeight: 1.1,
+            }}
+          >
+            Add your photos
+          </h2>
+          <p
+            className="mt-1.5"
+            style={{
+              color: "var(--color-text-muted)",
+              fontFamily: "var(--font-body)",
+              fontSize: "var(--text-sm)",
+            }}
+          >
+            Help us fill the shared album with everything you captured.
+          </p>
+        </div>
+        <a
+          href={SHARED_ALBUM_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex w-fit shrink-0 items-center gap-2.5 px-6 py-3.5 transition-transform hover:-translate-y-0.5"
+          style={{
+            backgroundColor: "var(--color-text)",
+            color: "var(--color-surface)",
+            borderRadius: "4px",
+            fontFamily: "var(--font-body)",
+            fontSize: "0.6875rem",
+            letterSpacing: "0.2em",
+            textTransform: "uppercase",
+            textDecoration: "none",
+          }}
+        >
+          Join the album
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  );
+}
 
 export default function GalleryPage() {
   const lotusBg = useLotusBackground();
@@ -70,6 +150,8 @@ export default function GalleryPage() {
             style={{ backgroundColor: "var(--color-gold-dim)", opacity: 0.6 }}
           />
         </header>
+
+        <AlbumCallout thumbs={photos.slice(0, 4).map((p) => p.thumb)} />
 
         {isLoading ? (
           <p
@@ -145,7 +227,14 @@ export default function GalleryPage() {
             onClick={() => setLightbox(null)}
             aria-label="Close"
           >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+            >
               <path d="M18 6L6 18M6 6l12 12" strokeLinecap="round" />
             </svg>
           </button>

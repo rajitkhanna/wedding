@@ -3,9 +3,11 @@
 import { db } from "@/lib/instant/db";
 import { useLotusBackground } from "@/lib/useLotusBackground";
 import { buildDateRange } from "@/lib/schedule/dateRange";
+import { SHARED_ALBUM_URL } from "@/lib/album";
 
 const NAV_LINKS = [
   { href: "/schedule", label: "Schedule" },
+  { href: "/gallery", label: "Gallery" },
   { href: "/#faq", label: "FAQ" },
 ];
 
@@ -123,6 +125,32 @@ export function Footer() {
           ))}
         </ul>
       </nav>
+
+      {/* Shared album */}
+      <p className="text-center mb-6">
+        <a
+          href={SHARED_ALBUM_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-xs tracking-widest uppercase font-light transition-colors"
+          style={{
+            color: "var(--color-hero-muted)",
+            fontFamily: "var(--font-body)",
+            textDecoration: "underline",
+            textUnderlineOffset: "4px",
+          }}
+          onMouseEnter={(e) => {
+            (e.currentTarget as HTMLAnchorElement).style.color =
+              "var(--color-gold)";
+          }}
+          onMouseLeave={(e) => {
+            (e.currentTarget as HTMLAnchorElement).style.color =
+              "var(--color-hero-muted)";
+          }}
+        >
+          Add your photos to the shared album ↗
+        </a>
+      </p>
 
       {/* Contact */}
       <p

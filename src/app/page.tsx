@@ -7,6 +7,7 @@ import { FAQSection } from "@/components/sections/FAQSection";
 import { JourneySection } from "@/components/sections/JourneySection";
 import { RegistrySection } from "@/components/sections/RegistrySection";
 import { ScheduleSummarySection } from "@/components/sections/ScheduleSummarySection";
+import { AlbumSection } from "@/components/sections/AlbumSection";
 import { db } from "@/lib/instant/db";
 import { cld } from "@/lib/cloudflare";
 import { useLotusBackground } from "@/lib/useLotusBackground";
@@ -68,6 +69,8 @@ export default function Home() {
       <Divider />
       <ScheduleSummarySection />
       <LotusDivider />
+      <AlbumSection />
+      <Divider />
 
       <div
         style={{
