@@ -55,10 +55,6 @@ export function ThankYouBanner() {
           For the love, laughter, and warmth you brought into our celebration —
           thank you for making it unforgettable. Our hearts are full.
         </p>
-
-        <p className="thank-you-signoff">
-          With love, <span>Meghana &amp; Rajit</span>
-        </p>
       </div>
     </section>
   );

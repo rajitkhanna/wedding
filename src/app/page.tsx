@@ -63,14 +63,12 @@ export default function Home() {
   return (
     <main style={{ backgroundColor: "var(--color-bg)" }}>
       <HeroSection />
-      <ThankYouBanner />
+      <AlbumSection />
       <Divider />
       <JourneySection />
       <Divider />
       <ScheduleSummarySection />
       <LotusDivider />
-      <AlbumSection />
-      <Divider />
 
       <div
         style={{
@@ -86,6 +84,7 @@ export default function Home() {
       >
         <FAQSection />
       </div>
+      <ThankYouBanner />
       {/* <RegistrySection /> */}
     </main>
   );
